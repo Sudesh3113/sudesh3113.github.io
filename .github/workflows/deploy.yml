@@ -59,3 +59,11 @@ jobs:
       - name: Deploy website
         id: deployment
         uses: actions/deploy-pages@v4
+        
+      - name: Inspect production build
+        run: |
+          echo "----- DIST HTML -----"
+          cat dist/index.html
+      
+          echo "----- DIST FILES -----"
+          find dist -maxdepth 3 -type f
